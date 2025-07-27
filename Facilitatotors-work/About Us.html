@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Overview</title>
+  <style>
+    
+    body {
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url(images/photo11.jpeg);
+    background-repeat:no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    background-color: rgba(255, 255, 255, 0.8); 
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.nav {
+  padding: 10px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+.company-overview {
+  font-size: 2.5em;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.section {
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 50px;
+  width: 70%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.delivery {
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  height: 200px;
+  padding: 40px 10px;
+  width: fit-content;
+  margin: 40px auto;
+}
+
+@media (max-width: 768px) {
+  .section {
+    width: 90%;
+    padding: 15px;
+    border-radius: 30px;
+  }
+
+  .company-overview {
+    font-size: 2em;
+  }
+
+  .delivery {
+    height: 200px;
+    padding: 30px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .company-overview {
+    font-size: 1.8em;
+  }
+
+  .section h2 {
+    font-size: 1.2em;
+  }
+
+  .section p {
+    font-size: 0.9em;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+<div class="company-overview">The Company Overview</div>
+
+<div class="section welcome">
+  <h2>Welcome</h2>
+  <p> MWF is a B2B wood and furniture company that sources wood products such as,timber, poles, hard and soft woods 
+      from up-country suppliers and resale them to other companies and organizations such as building and construction 
+      companies as well as medium and large wood and furniture dealers. We also run a wörkshop that deals in home
+      and office furniture, a showroom for finished products and a warehouse nearby for woods.</p>
+
+</div>
+
+<div class="section products">
+  <h2>Our Products</h2>
+  <p>We deal in beds, sofa, dining tables, cupboards, drawers, home and office furniture and other wood products.
+     We also do custom furniture designs and manufacturing to meet specific client needs.</p>
+
+</div>
+
+<div class="section team">
+  <h2>Our Team</h2>
+  <p>It has 8 attendants to support the bussiness recording stock -2 stock clerk and sales - 2 sales executives as well as 2 loaders and 2 off loadersloading and
+     offloading. </p>
+
+</div>
+
+<div class="section delivery">
+  <h2>Mode of Delivery</h2>
+  <p>The company delivers at an extra charge of 5% of the cost. This applies to orders within Kampala Metropolitant. 
+    For deliveries out side the designated range, a special price is charged according to the location. </p>
+
+</div>
+</body>
+   
