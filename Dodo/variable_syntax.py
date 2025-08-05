@@ -6,7 +6,7 @@
 # (Note) PYTHON WE DECLARE AND INITIALISE AT ONCE (EG IN JS LET NUM1=10; VAR NUM1=10; CONST NUM1=10; IN PYTHON WE DO NUM1=10))
 
 # Please Note:
-# Don't leave a space between the variable name and the equal sign (eg my_num = 10, my_salary = 1000).
+# Don't leave a space between the variable names because spaces have meanings (eg my_num = 10, my_salary = 1000).
 # please avoid using unrelatable variable names (eg x, y, z, a, b, c).
 # Please avoid using longer variable names (eg the first day i went to town)
 
@@ -31,3 +31,5 @@
 # python scipt is a file that contains python code with an extention of .py
 # a module is a python scipt
 # python package is a folder with python files
+
+
