@@ -8,7 +8,7 @@ name = "Dodo"
 print("Nice to meet you,", name)
 
 # Memory Address
-# Here, every variable stores data in a specific location in memory.
+# It is where every variable stores data in a specific location in memory.
 # it is like having a carbin with different drawers each labelled, one for pants, one for dresses, one for ties.
 print("Memory address of 'name':", id(name))
 
@@ -26,6 +26,8 @@ print("2 + 3 =", 2 + 3)  # '+' is the operator
 # In 2 + 3, the operands are 2 and 3.
 
 # Data Types
+# They are lebels that tell python what kind of information you are working on
+# like how you might lebel your spice jars. "cumin","garlic","royco"
 # Python has different types of data:
 number = 5           # Integer
 word = "hello"       # String
@@ -40,11 +42,6 @@ print("Grocery list:", groceries)
 # Python Script vs Module
 # A script is a python file you run to do something. 
 # it is like pressing "play" on the playlist and music starts playing
-# A module is a file you import into another file its code. it provides tools or functions
 
-# Example of a script:
-print("Welcome to my showroom!")
-
-# Example of using a module:
-import math
-print("Square root of 16 is", math.sqrt(16))
+# A module is like a toolbox. 
+# It’s a file that contains Python code—functions, variables, and classes—that you can use in your own programs.
