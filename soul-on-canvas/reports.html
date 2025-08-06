@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Reports</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Business Dashboard</h1>
+  </header>
+
+  <!-- Charts Section -->
+  <section class="charts">
+    <h2>Sales Over Time</h2>
+    <canvas id="salesChart"></canvas>
+
+    <h2>Inventory Status</h2>
+    <canvas id="inventoryChart"></canvas>
+  </section>
+
+  <!-- Export Buttons -->
+  <section class="export">
+    <button onclick="exportCSV()">Export Data to CSV</button>
+    <button onclick="exportPDF()">Export Charts as PDF</button>
+  </section>
+
+  <!-- Performance Insights -->
+  <section class="insights">
+    <h2>Performance Summary</h2>
+    <p id="summaryText"></p>
+  </section>
+
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

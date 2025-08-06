@@ -34,5 +34,8 @@ print(numbers2[0])  # access first element of tuple which is 1
 
 # mapping (dict)
 #boolean (bool)
-# set (set, frozenset)
+# a bolean is a datatype that can only have two values: True or False
+is_active = True
+is_verified = False
+
 

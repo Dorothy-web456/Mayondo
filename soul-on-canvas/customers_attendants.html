@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers & Attendants</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Customers & Attendants Management</h1>
+  </header>
+
+  <!-- Customer Database -->
+  <section class="section">
+    <h2>Customers</h2>
+    <form id="customerForm">
+      <input type="text" placeholder="Name" id="custName" required>
+      <input type="text" placeholder="Contact" id="custContact" required>
+      <button type="submit">Add/Update Customer</button>
+    </form>
+    <ul id="customerList">
+      <!-- Dynamic customer entries -->
+    </ul>
+  </section>
+
+  <!-- Attendant Roles -->
+  <section class="section">
+    <h2>Attendants</h2>
+    <form id="attendantForm">
+      <input type="text" placeholder="Name" id="attName" required>
+      <input type="text" placeholder="Role" id="attRole" required>
+      <button type="submit">Add Attendant</button>
+    </form>
+    <ul id="attendantList">
+      <!-- Dynamic attendant entries -->
+    </ul>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MWF Sales Page</title>
+  <link rel="stylesheet" href="sales.css">
+</head>
+<body>
+
+  <header>
+    <h1>Sales Management</h1>
+    <p>Record a sale and view sale history</p>
+  </header>
+
+  <!-- New Sale Entry Form -->
+  <section class="form-s ection">
+    <h2>New Sale Entry</h2>
+    <form id="saleForm">
+      <label>Customer Name: <input type="text" required></label>
+      <label>Product Name: <input type="text" required></label>
+      <label>Type of Product:
+        <select>
+          <option>Wood</option>
+          <option>Furniture</option>
+        </select>
+      </label>
+      <label>Quantity: <input type="number" id="quantity" required></label>
+      <label>Unit Price: <input type="number" id="price" required></label>
+      <label>Transport Provided?
+        <select id="transport">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>Total Price: <input type="text" id="total
