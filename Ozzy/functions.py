@@ -2,8 +2,11 @@
 # a function is a named block of code
 #afunction is grouping your code and giving them identity
 # a named blocked of code is a function
-# we start weith a def 
+# we start with a def 
 # it followss the same syntax of the variable names
+# a function is an extendable 
+
+
 
 def even_number():
     for number in range(10):
