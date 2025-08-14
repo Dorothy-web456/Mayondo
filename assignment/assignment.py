@@ -43,5 +43,6 @@ print("Grocery list:", groceries)
 # A script is a python file you run to do something. 
 # it is like pressing "play" on the playlist and music starts playing
 
+
 # A module is like a toolbox. 
 # It’s a file that contains Python code—functions, variables, and classes—that you can use in your own programs.
