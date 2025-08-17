@@ -5,3 +5,7 @@
 # python is case sensitive
 # a package is a file of package files with one special file
 # it has __ (two underscores and it is always empty)
+# shishi (__init__.py)
+# The smallest unit of a code is a function
+def sum(num1,num2):
+    return(num1 + num2)
