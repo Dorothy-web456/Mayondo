@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Furniture Dashboard</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <!-- Total Sales Card -->
+    <div class="bg-blue-600 text-white rounded-lg shadow p-6">
+      <div class="text-lg font-semibold mb-2">Total Sales</div>
+      <div class="text-3xl font-bold">${{ total_sales }}</div>
+    </div>
+
+    <!-- Total Stock Card -->
+    <div class="bg-green-600 text-white rounded-lg shadow p-6">
+      <div class="text-lg font-semibold mb-2">Total Stock</div>
+      <div class="text-3xl font-bold">{{ total_stock }} items</div>
+    </div>
+
+    <!-- Product Count Card -->
+    <div class="bg-teal-600 text-white rounded-lg shadow p-6">
+      <div class="text-lg font-semibold mb-2">Product Count</div>
+      <div class="text-3xl font-bold">{{ product_count }} products</div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
