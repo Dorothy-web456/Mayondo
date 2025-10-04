@@ -20,24 +20,24 @@
           <th class="px-6 py-3 text-left text-sm font-medium">Customer</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Phone Number</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Email</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Product</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Type</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Quantity</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Product Type</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Product Name</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Color</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Quantity</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
-        {% for product in product%}
+        {% for delivery in deliveries %}
         <tr class="hover:bg-gray-50">
-          <td class="px-6 py-3">{{ product.delivery_date|date:"Y-m-d" }}</td>
-          <td class="px-6 py-3">{{ product.address }}</td>
-          <td class="px-6 py-3">{{ product.customer }}</td>
-          <td class="px-6 py-3">{{ product.phone_number }}</td>
-          <td class="px-6 py-3">{{ product.email}}</td>
-          <td class="px-6 py-3">{{ product.Product_name }}</td>
-          <td class="px-6 py-3">{{ product.product_type}}</td>
-          <td class="px-6 py-3">{{ product.quantity }}</td>
-          <td class="px-6 py-3">{{ product.color }}</td>
+          <td class="px-6 py-3">{{ delivery.date|date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ delivery.address }}</td>
+          <td class="px-6 py-3">{{ delivery.customer }}</td>
+          <td class="px-6 py-3">{{ delivery.phone_number }}</td>
+          <td class="px-6 py-3">{{ delivery.email}}</td>
+          <td class="px-6 py-3">{{ delivery.Product_type }}</td>
+          <td class="px-6 py-3">{{ delivery.product_name}}</td>
+          <td class="px-6 py-3">{{ delivery.color }}</td>
+          <td class="px-6 py-3">{{ delivery.quantity }}</td>
         {% empty %}
         <tr>
           <td colspan="4" class="px-6 py-3 text-center text-gray-500">

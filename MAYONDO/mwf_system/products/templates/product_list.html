@@ -19,7 +19,7 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
-        {% for booking in bookings %}
+        {% for product in products %}
         <tr class="hover:bg-gray-50">
           <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Supplier</th>
@@ -34,7 +34,7 @@
         {% empty %}
         <tr>
           <td colspan="4" class="px-6 py-3 text-center text-gray-500">
-          <td class="px-6 py-3">{{ producty.date_added|date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ product.date_added|date:"Y-m-d" }}</td>
           <td class="px-6 py-3">{{ product.phone_number }}</td>
           <td class="px-6 py-3">{{ product.email }}</td>
           <td class="px-6 py-3">{{ product.Product_name }}</td>
