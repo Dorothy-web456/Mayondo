@@ -19,7 +19,7 @@ class Sale(models.Model):
     delivery_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     selling_price = models.DecimalField(max_digits=10, decimal_places=2)
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
-    sales_agent = models.ForeignKey('accounts.Staff', on_delete=models.SET_NULL, null=True)
+    sales_agent = models.ForeignKey('home.Staff', on_delete=models.SET_NULL, null=True)
 
     def total(self):
         total_price = self.selling_price * self.quantity
