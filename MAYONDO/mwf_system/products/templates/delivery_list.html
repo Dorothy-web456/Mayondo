@@ -7,7 +7,7 @@
     <a 
       href="{% url 'booking_create' %}" 
       class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-      + New Booking
+      + New Delivery
     </a>
   </div>
 
@@ -16,29 +16,28 @@
       <thead class="bg-gray-100 text-gray-700">
         <tr>
           <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Address</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Customer</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Name</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Phone Number</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Email</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Address</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Product</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Type</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Quantity</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Delivery</th>
-      
+          <th class="px-6 py-3 text-left text-sm font-medium">Color</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
-        {% for delivery in delivery%}
+        {% for product in product%}
         <tr class="hover:bg-gray-50">
-          <td class="px-6 py-3">{{ delivery.delivery_date|date:"Y-m-d" }}</td>
-          <td class="px-6 py-3">{{ delivery.customer }}</td>
-          <td class="px-6 py-3">{{ delivery.Product_name }}</td>
-          <td class="px-6 py-3">{{ delivery.phone_number }}</td>
-          <td class="px-6 py-3">{{ delivery.email}}</td>
-          <td class="px-6 py-3">{{ delivery.address }}</td>
-          <td class="px-6 py-3">{{ delivery.type}}</td>
-          <td class="px-6 py-3">{{ delivery.quantity }}</td>
-          <td class="px-6 py-3">{{ delivery.delivery_required }}</td>
+          <td class="px-6 py-3">{{ product.delivery_date|date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ product.address }}</td>
+          <td class="px-6 py-3">{{ product.customer }}</td>
+          <td class="px-6 py-3">{{ product.phone_number }}</td>
+          <td class="px-6 py-3">{{ product.email}}</td>
+          <td class="px-6 py-3">{{ product.Product_name }}</td>
+          <td class="px-6 py-3">{{ product.product_type}}</td>
+          <td class="px-6 py-3">{{ product.quantity }}</td>
+          <td class="px-6 py-3">{{ product.color }}</td>
         {% empty %}
         <tr>
           <td colspan="4" class="px-6 py-3 text-center text-gray-500">

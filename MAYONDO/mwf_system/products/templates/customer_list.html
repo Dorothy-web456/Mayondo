@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block nav %} {% include 'includes/navs.html' %} {% endblock %}
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Customer</h2>
+    <a 
+      href="{% url 'booking_create' %}" 
+      class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      + New Customer
+    </a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+         <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Name</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Phone Number</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Email</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Address</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Product Name</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        {% for product in product%}
+        <tr class="hover:bg-gray-50">
+          <td class="px-6 py-3">{{ customer.date|date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ customer.name" }}</td>
+          <td class="px-6 py-3">{{ customer.phone_number }}</td>
+          <td class="px-6 py-3">{{ customer.email}}</td>
+          <td class="px-6 py-3">{{ customer.address }}</td>
+          <td class="px-6 py-3">{{ customer.product_name}}</td>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="px-6 py-3 text-center text-gray-500">
+            Add a customer
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

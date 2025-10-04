@@ -3,11 +3,11 @@
 {% block content %}
 <div class="bg-white shadow-md rounded-lg p-6">
   <div class="flex items-center justify-between mb-6">
-    <h2 class="text-2xl font-semibold text-gray-800">Bookings</h2>
+    <h2 class="text-2xl font-semibold text-gray-800">Products</h2>
     <a 
       href="{% url 'booking_create' %}" 
       class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-      + New Booking
+      + New Product
     </a>
   </div>
 
@@ -15,24 +15,35 @@
     <table class="min-w-full border border-gray-200 rounded-lg">
       <thead class="bg-gray-100 text-gray-700">
         <tr>
-          <th class="px-6 py-3 text-left text-sm font-medium">Guest</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Room</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Check In</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Check Out</th>
+          
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
         {% for booking in bookings %}
         <tr class="hover:bg-gray-50">
-          <td class="px-6 py-3">{{ booking.guest }}</td>
-          <td class="px-6 py-3">{{ booking.room }}</td>
-          <td class="px-6 py-3">{{ booking.check_in|date:"Y-m-d" }}</td>
-          <td class="px-6 py-3">{{ booking.check_out|date:"Y-m-d" }}</td>
+          <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Supplier</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Product Name</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Type</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Quantity</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Color</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Cost Price</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Selling Price</th>
+        
         </tr>
         {% empty %}
         <tr>
           <td colspan="4" class="px-6 py-3 text-center text-gray-500">
-            No bookings found
+          <td class="px-6 py-3">{{ producty.date_added|date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ product.phone_number }}</td>
+          <td class="px-6 py-3">{{ product.email }}</td>
+          <td class="px-6 py-3">{{ product.Product_name }}</td>
+          <td class="px-6 py-3">{{ product.product_type }}</td>
+          <td class="px-6 py-3">{{ product.quantity }}</td>
+          <td class="px-6 py-3">{{ product.color }}</td>
+          <td class="px-6 py-3">{{ product.cost_price }}</td>
+          <td class="px-6 py-3">{{ product.selling_price }}</td>
+            Add Product
           </td>
         </tr>
         {% endfor %}
