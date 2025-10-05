@@ -2,9 +2,11 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("", views.room_list, name="room_list"),
-    path("create/", views.room_create, name="room_create"),
-    path("<int:pk>/edit/", views.room_edit, name="room_edit"),
-    path("categories/", views.category_list, name="category_list"),
-    path("categories/create/", views.category_create, name="category_create"),
-    path("delete/<int:pk>/", views.delete_room, name="delete_room")
+    path("", views.sale_list, name="sale_list"),
+    path("create/", views.sale_create, name="sale_create"),
+    path("<int:pk>/edit/", views.sale_edit, name="sale_edit"),
+    path("delivery/", views.delivery_list, name="delivery_list"),
+    path("delivery/create/", views.delivery_create, name="delivery_create"),
+    path("delivery/<int:pk>/edit/", views.delivery_edit, name="delivery_edit"),
+]
+
