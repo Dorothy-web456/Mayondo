@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block nav %} {% include 'includes/navs.html' %} {% endblock %}
+{% block content %}
+<h1>Sales Report</h1>
+<p>Total Sales: {{ total_sales }}</p>
+<p>Total Revenue: UGX {{ total_revenue }}</p>
+<p>Revenue This Month: UGX {{ monthly_revenue }}</p>
+
+<h2>Top-Selling Products</h2>
+<ul>
+  {% for product in top_products %}
+    <li>{{ product.name }} — {{ product.sales_count }} orders</li>
+  {% endfor %}
+</ul>

@@ -1,16 +1,18 @@
 from django import forms
 from .models import Product, Customer, Supplier
+from sales.models import Sale, Delivery
 
 
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ["date_added","supplier",  "product_name", "product_type", "quantity", "color","cost_price", "selling_price"]
+        fields = ["supplier", "product_name", "product_type", "quantity", "colors","cost_price", "selling_price"]
         error_messages ={
+            'supplier':{'required': 'Please select the supplier',},
             'product_name':{'required': 'Please select the product name',},
             'product_type':{'required': 'Please select the product type'},
             'quantity':{'required': 'Please enter the quantity'},
-            'color':{'required': 'Please select the color'},
+            'colors':{'required': 'Please select the color'},
             'cost_price':{'required': 'Please select the cost price'}
         }     
         widgets = {
@@ -19,7 +21,7 @@ class ProductForm(forms.ModelForm):
         }
     def clean_cost_price(self):
         cost_price = self.cleaned_data['cost_price']
-        if len(cost_price) <=5:
+        if (cost_price) <=0:
             raise forms.ValidationError('please enter the correct amount')
         return cost_price
     
@@ -34,13 +36,12 @@ class ProductForm(forms.ModelForm):
 class CustomerForm(forms.ModelForm):
     class Meta:
         model = Customer
-        fields = ["date", "name", "phone_number", "email", "address", "product_name"]
+        fields = ["name", "phone_number", "email", "address"]
         error_messages ={
-            'date':{'required': 'Please select the date',},
             'name':{'required': 'Please enter the customer name',},
             'phone_number':{'required': 'Please enter the phone number'},
-            'address':{'required': 'Please enter the address'},
-            'product_name':{'required': 'Please enter the product name'},  
+            'email':{'required': 'Please enter your email'},
+            'address':{'required': 'Please enter the address'}, 
         }
         widgets = {
             "check_in": forms.DateInput(attrs={"type": "date", "class": "form-control"}),
@@ -59,13 +60,12 @@ class CustomerForm(forms.ModelForm):
 class SupplierForm(forms.ModelForm):
     class Meta:
         model = Supplier
-        fields = ["date", "name", "phone_number", "email", "address", "product_type"]
+        fields = ["name", "phone_number", "email", "address"]
         error_messages ={
-            'date':{'required': 'Please select the date',},
             'name':{'required': 'Please enter the customer name',},
             'phone_number':{'required': 'Please enter the phone number'},
+            'email':{'required': 'Please enter your email'},
             'address':{'required': 'Please enter the address'},
-            'product_type':{'required': 'Please enter the product type'},  
         }
         widgets = {
             "check_in": forms.DateInput(attrs={"type": "date", "class": "form-control"}),

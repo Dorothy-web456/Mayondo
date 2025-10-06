@@ -13,26 +13,35 @@
 
     <!-- Total Stock Card -->
     <div class="bg-green-600 text-white rounded-lg shadow p-6">
-      <div class="text-lg font-semibold mb-2">Total Stock</div>
+      <div class="text-lg font-semibold mb-2">Total products</div>
       <div class="text-3xl font-bold">{{ total_stock }} items</div>
-    </div>
-
-    <!-- Product Count Card -->
-    <div class="bg-teal-600 text-white rounded-lg shadow p-6">
-      <div class="text-lg font-semibold mb-2">Product Count</div>
-      <div class="text-3xl font-bold">{{ product_count }} products</div>
     </div>
 
     <div class="bg-teal-600 text-white rounded-lg shadow p-6">
       <div class="text-lg font-semibold mb-2">Total Staff</div>
-      <div class="text-3xl font-bold">{{ product_count }} products</div>
+      <div class="text-3xl font-bold">{{ total_staff }} staffs</div>
     </div>
 
     <div class="bg-teal-600 text-white rounded-lg shadow p-6">
       <div class="text-lg font-semibold mb-2">Total deliveries</div>
-      <div class="text-3xl font-bold">{{ product_count }} products</div>
+      <div class="text-3xl font-bold">{{ total_deliveries }} deliveries</div>
     </div>
 
+    <div class="bg-teal-600 text-white rounded-lg shadow p-6">
+      <div class="text-lg font-semibold mb-2">Total suppliers</div>
+      <div class="text-3xl font-bold">{{ product_count }} suppliers</div>
+    </div>
+
+    <div class="bg-teal-600 text-white rounded-lg shadow p-6">
+      <div class="text-lg font-semibold mb-2">Total customers</div>
+      <div class="text-3xl font-bold">{{ total_customers }} customers</div>
+    </div>
+
+    <div class="mt-10">
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">Reports</h2>
+    <a href="{% url 'sales_report' %}" class="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+      View Sales Report
+    </a>
   </div>
 </div>
 {% endblock %}

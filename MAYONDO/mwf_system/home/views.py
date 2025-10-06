@@ -1,11 +1,8 @@
-from django.shortcuts import render
-
-# Create your views here.
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from .forms import StaffAuthenticationForm, StaffForm
 
-
+# Creating views
 def register(request):
     if request.method == "POST":
         form = StaffForm(request.POST)
@@ -15,7 +12,7 @@ def register(request):
     else:
         form = StaffForm()
     context = {"form": form}
-    return render(request, "staff/registration.html", context)
+    return render(request, "registration.html", context)
 
 def login_user(request):
     if request.method == "POST":
@@ -23,13 +20,34 @@ def login_user(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            return redirect("room_list")
+            return redirect("sale_list")
     else:
         form = StaffAuthenticationForm()
     context = {"form": form}
-    return render(request, "staff/login.html", context)
+    return render(request, "login.html", context)
 
 def logout_user(request):
     logout (request)
     return redirect ('/')
 
+def team_list(request):
+    team = Team.objects.all()
+    return render(request, "team_list.html", {"team": team})
+
+def team_create(request):
+    if request.method == 'POST':
+        form = TeamForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('team_list')
+    else:
+        form = TeamForm()
+    context = {"form": form}
+    return render(request, "team_form.html", context)
+
+def team_edit(request, team_id):
+    context = {"form": []}
+    return render(request, "team_form.html", context)
+
+def team_delete(request, team_id):
+    pass

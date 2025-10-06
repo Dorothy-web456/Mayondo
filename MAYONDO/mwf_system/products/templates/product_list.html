@@ -5,7 +5,7 @@
   <div class="flex items-center justify-between mb-6">
     <h2 class="text-2xl font-semibold text-gray-800">Products</h2>
     <a 
-      href="{% url 'booking_create' %}" 
+      href="{% url 'product_create' %}" 
       class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
       + New Product
     </a>
@@ -19,33 +19,33 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
-        {% for product in products %}
+       
         <tr class="hover:bg-gray-50">
           <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Supplier</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Product Name</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Type</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Quantity</th>
-          <th class="px-6 py-3 text-left text-sm font-medium">Color</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Colors</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Cost Price</th>
           <th class="px-6 py-3 text-left text-sm font-medium">Selling Price</th>
-        
-        </tr>
-        {% empty %}
+
+        </tr>  
+         {% for product in all_products %}   
         <tr>
-          <td colspan="4" class="px-6 py-3 text-center text-gray-500">
+          <!-- <td colspan="4" class="px-6 py-3 text-center text-gray-500">  -->
           <td class="px-6 py-3">{{ product.date_added|date:"Y-m-d" }}</td>
-          <td class="px-6 py-3">{{ product.phone_number }}</td>
-          <td class="px-6 py-3">{{ product.email }}</td>
-          <td class="px-6 py-3">{{ product.Product_name }}</td>
+          <td class="px-6 py-3">{{ product.supplier }}</td>
+          <td class="px-6 py-3">{{ product.product_name }}</td>
           <td class="px-6 py-3">{{ product.product_type }}</td>
           <td class="px-6 py-3">{{ product.quantity }}</td>
-          <td class="px-6 py-3">{{ product.color }}</td>
+          <td class="px-6 py-3">{{ product.colors }}</td>
           <td class="px-6 py-3">{{ product.cost_price }}</td>
           <td class="px-6 py-3">{{ product.selling_price }}</td>
             Add Product
           </td>
         </tr>
+        {% empty %}
         {% endfor %}
       </tbody>
     </table>

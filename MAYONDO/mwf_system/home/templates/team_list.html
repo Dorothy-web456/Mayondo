@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block nav %} {% include 'includes/navs.html' %} {% endblock %}
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Staff</h2>
+    <a 
+      href="{% url 'staff_create' %}" 
+      class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      + New Staff
+    </a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-medium">First Name</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Second Name</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Position</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Gross Pay</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Phone Number</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Other Number</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">NIN Number</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Email</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Address</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Start Date</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">End Date</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        {% for team in teams %}
+        <tr class="hover:bg-gray-50">
+          <td class="px-6 py-3">{{ team.first_name }}</td>
+          <td class="px-6 py-3">{{ team.second_name }}</td>
+          <td class="px-6 py-3">{{ team.position }}</td>
+          <td class="px-6 py-3">{{ team.gross_pay }}</td>
+          <td class="px-6 py-3">{{ team.phone_number }}</td>
+          <td class="px-6 py-3">{{ team.alt_phone_number }}</td>
+          <td class="px-6 py-3">{{ team.nin_number }}</td>
+          <td class="px-6 py-3">{{ team.email }}</td>
+          <td class="px-6 py-3">{{ team.address }}</td>
+          <td class="px-6 py-3">{{ team.date_joined |date:"Y-m-d" }}</td>
+          <td class="px-6 py-3">{{ team.contract_expiry |date:"Y-m-d" }}</td>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="px-6 py-3 text-center text-gray-500">
+            New Staff
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

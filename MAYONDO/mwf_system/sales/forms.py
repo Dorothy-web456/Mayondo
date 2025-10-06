@@ -1,19 +1,17 @@
 from django import forms
-from sales.models import Sale, Delivery
+from .models import Sale, Delivery
+from products.models import Customer, Product, Supplier
 
 class SaleForm(forms.ModelForm):
     class Meta:
         model = Sale
-        fields = ["date","customer",  "product_type", "product_name", "quantity", "color", "payment_type", "delivery", "delivery_fee", "selling_price", "total_price", "sales_agent"]
+        fields = ["customer", "product", "quantity", "payment_type", "delivery_status", "delivery_fee", "selling_price", "total_price", "sales_agent"]
         error_messages ={
-            'date':{'required': 'Please enter the date'},
             'customer':{'required': 'Please enter the customer'},
-            'product_type':{'required': 'Please select the product type'},
-            'product_name':{'required': 'Please select the product name'},
+            'product':{'required': 'Please select the product type'},
             'quantity':{'required': 'Please enter the quantity'},
-            'color':{'required': 'Please select the color'},
             'payment_type':{'required': 'Please select the payment type'},
-            'delivery':{'required': 'Please select the delivery option'},
+            'delivery_status':{'required': 'Please select the delivery option'},
             'selling_price':{'required': 'Please enter the selling price'},
             'sales_agent':{'required': 'Please enter the name of the sales agent'}
         }     
@@ -30,27 +28,15 @@ class SaleForm(forms.ModelForm):
 class DeliveryForm(forms.ModelForm):
     class Meta:
         model = Delivery
-        fields = ["date", "address", "customer", "phone_number", "email", "product_type", "product_name", "color", "quantity"]
+        fields = ["address",  "sales_id"]
         error_messages ={
-            'date':{'required': 'Please select the date',},
             'address':{'required': 'Please enter the address'},
-            'customer':{'required': 'Please enter the customer'},
-            'phone_number':{'required': 'Please enter the phone number'},
-            'product_type':{'required': 'Please select the product type',},
-            'product_name':{'required': 'Please enter the product name'},  
-            'quantity':{'required': 'Please enter the quantity'},  
+            'sales_id':{'required': 'Please enter the quantity'},  
         }
         widgets = {
             "check_in": forms.DateInput(attrs={"type": "date", "class": "form-control"}),
             "check_out": forms.DateInput(attrs={"type": "date", "class": "form-control"}),
         }
 
-    def clean_phone_number(self):
-        phone_number = self.cleaned_data['phone_number']
-        if not phone_number:
-            raise forms.ValidationError('please enter the phone number')
-        if len(phone_number) <10:
-            raise forms.ValidationError('Please enter the correct phone number')
-        return phone_number
-    
+   
 

@@ -1,11 +1,14 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Product, Customer, Supplier
 from .forms import ProductForm, CustomerForm, SupplierForm
 
 # Create your views here.
 def product_list(request):
-    products = Product.objects.all()
-    return render(request, "products/product_list.html", {"products": products})
+    all_products = Product.objects.all()
+    context = {
+        "all_products": all_products
+    }
+    return render(request, "product_list.html", context)
 
 def product_create(request):
     if request.method == 'POST':
@@ -16,11 +19,11 @@ def product_create(request):
     else:
         form = ProductForm()
     context = {"form": form}
-    return render(request, "products/product_form.html", context)
+    return render(request, "product_form.html", context)
 
 def customer_list(request):
     customers = Customer.objects.all()
-    return render(request, "products/customer_list.html", {"customers": customers})
+    return render(request, "customer_list.html", {"customers": customers})
 
 def customer_create(request):
     if request.method == 'POST':
@@ -31,11 +34,11 @@ def customer_create(request):
     else:
         form = CustomerForm()
     context = {"form": form}
-    return render(request, "products/customer_form.html", context)
+    return render(request, "customer_form.html", context)
 
 def supplier_list(request):
-    supplier = Supplier.objects.all()
-    return render(request, "products/supplier_list.html", {"supplier": supplier})
+    suppliers = Supplier.objects.all()
+    return render(request, "supplier_list.html", {"suppliers": suppliers})
 
 def supplier_create(request):
     if request.method == 'POST':
@@ -46,20 +49,25 @@ def supplier_create(request):
     else:
         form = CustomerForm()
     context = {"form": form}
-    return render(request, "products/customer_form.html", context)
-
+    return render(request, "supplier_form.html", context)
 
 def product_edit(request, product_id):
-    context = {"form": []}
-    return render(request, "products/product_form.html", context)
+    product = get_object_or_404(Product, pk=product_id)
+    form = ProductForm(instance=product)
+    context = {"form": form}
+    return render(request, "product_form.html", context)
+
+# def product_edit(request, product_id):
+#     context = {"form": []}
+#     return render(request, "products/product_form.html", context)
 
 def customer_edit(request, customer_id):
     context = {"form": []}
-    return render(request, "products/customer_form.html", context)
+    return render(request, "customer_form.html", context)
 
 def supplier_edit(request, supplier_id):
     context = {"form": []}
-    return render(request, "guests/supplier_form.html", context)
+    return render(request, "supplier_form.html", context)
 
 def product_delete(request, product_id):
     pass

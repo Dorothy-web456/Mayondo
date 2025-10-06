@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "home",
     "dashboard",
     "products",
+    #"products.apps.ProductsConfig", 
     "sales",
     "crispy_forms",
     "crispy_tailwind",
@@ -131,5 +132,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
 CRISPY_TEMPLATE_PACK = "tailwind"
 
-AUTH_USER_MODEL = 'staff.Staff'
+AUTH_USER_MODEL = 'home.Staff'
 LOGIN_URL ='/'
