@@ -1,4 +1,4 @@
-<nav class="bg-indigo-600 p-4">
+<nav class="bg-yellow-950 p-4">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       <a href="/" class="text-white text-lg font-semibold">Mayondo Wood Furniture (MWF)</a>
       <div class="space-x-4">       
@@ -6,12 +6,12 @@
         <a href="{% url 'customer_list' %}" class="text-indigo-100 hover:text-white">Products</a>
         <a href="{% url 'delivery_list' %}" class="text-indigo-100 hover:text-white">Sales</a>
         {% if user.role == 'MANAGER' %}
-            <a href="{% url 'team_list' %}" class="text-indigo-100 hover:text-white">Team Members</a>
+            <!-- <a href="{% url 'team_list' %}" class="text-indigo-100 hover:text-white">Team Members</a> -->
             <a href="{% url 'supplier_list' %}" class="text-indigo-100 hover:text-white">Suppliers</a>
             <a href="{% url 'sale_list' %}" class="text-indigo-100 hover:text-white">Orders</a>
-            <a href="{% url 'sales_report' %}" class="text-indigo-100 hover:text-white">View Sales Report</a>
-            <!-- <a href="{% url 'sales_report' %}" class="text-indigo-100 hover:text-white">View Sales Report</a>
-            <a href="{% url 'sales_report' %}" class="text-indigo-100 hover:text-white">View Sales Report</a> -->
+            <!-- <a href="{% url 'sales_report' %}" class="text-indigo-100 hover:text-white">View Sales Report</a> --> -->
+            <a href="{% url 'dashboard_view' %}" class="text-indigo-100 hover:text-white">Dashboard</a>
+            <!-- <a href="{% url 'sales_report' %}" class="text-indigo-100 hover:text-white">View Sales Report</a> --> -->
 
         {% endif %}
         <a href="{% url 'logout' %}" class="text-indigo-100 hover:text-white">Logout</a>

@@ -21,7 +21,7 @@ def login_user(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            return redirect("sale_list")
+            return redirect("dashboard_view")
     else:
         form = StaffAuthenticationForm()
     context = {"form": form}

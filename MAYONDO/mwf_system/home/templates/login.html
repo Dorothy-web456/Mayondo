@@ -1,10 +1,28 @@
 {% extends "base.html" %}
+{% load static %}
 {% load crispy_forms_tags %}
 {% block nav %} {% include 'includes/navs.html' %} {% endblock %}
 {% block content %}
+
+<div class="bg-cover bg-center h-screen flex flex-col items-center justify-start pt-40 text-white text-center space-y-6"
+     style="background-image: url('{% static "images/login_bg.jpg" %}');">
+
+  <div>
+    <h1 class="text-3xl font-extrabold drop-shadow-lg">MAYONDO WOOD AND FURNITURE SHOP</h1>
+    <p class="text-xl italic font-semibold drop-shadow-md mt-2">“Crafted to comfort, built to last.”</p>
+  </div>
+
+  <button onclick="document.getElementById('loginForm').classList.remove('hidden')"
+          class="bg-teal-500 text-white font-bold px-6 py-2 rounded hover:bg-teal-600 shadow">
+    Sign in
+  </button>
+
+  <div id="loginForm" class="hidden w-full max-w-sm px-4 mt-4">
 <form method = 'post' novalidate>
     {% csrf_token %}
     {{ form | crispy }}
-    <button>Login</button>
+    <button  class="bg-teal-500 text-white font-bold px-6 py-2 rounded hover:bg-teal-600 shadow">
+      Login
+    </button>
 </form>
 {% endblock content %}
