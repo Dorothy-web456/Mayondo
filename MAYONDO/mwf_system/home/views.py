@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from .forms import StaffAuthenticationForm, StaffForm
+# from .models import Team
 
 # Creating views
 def register(request):
@@ -31,8 +32,8 @@ def logout_user(request):
     return redirect ('/')
 
 def team_list(request):
-    team = Team.objects.all()
-    return render(request, "team_list.html", {"team": team})
+    teams = Team.objects.all()
+    return render(request, "team_list.html", {"team": teams})
 
 def team_create(request):
     if request.method == 'POST':

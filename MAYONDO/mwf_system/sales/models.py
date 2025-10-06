@@ -23,7 +23,7 @@ class Sale(models.Model):
 
     def total_sales(self):
         total_price = self.selling_price * self.quantity
-        if self.delivery:
+        if self.delivery_status:
             return total_price + (total_price * 0.05) 
         return total_price
     
